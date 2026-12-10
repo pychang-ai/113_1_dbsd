@@ -10,12 +10,14 @@
     function confirm_is_admin() {
         if (!logged_on())
         {
-            header ("Location: logon.php");
+            header ("Location: logon.php"); // 未登入: 導向登入頁
+            exit; // 立即停止執行, 否則後面的新增/刪除程式仍會被執行
         }
 
         if (!is_admin())
         {
-            header ("Location: index.php");
+            header ("Location: index.php"); // 非管理員: 導回首頁
+            exit; // 立即停止執行, 避免非管理員繞過權限新增/編輯/刪除頁面
         }
     }
 

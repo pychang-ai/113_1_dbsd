@@ -12,7 +12,7 @@ $(document).ready(function() {
       // 使用HTTP GET方法送出Ajax請求
       $.ajax({
         type: 'GET',
-        url:  'http://localhost:8080/ch14/restAPI/book/delete/' + $id,
+        url:  'restAPI/book/delete/' + $id,  // 相對路徑: 不寫死主機與埠號(原 localhost:8080), XAMPP 預設 80 埠也能呼叫 REST API
         success: function(data) {
           // 顯示傳回的資料
           $("#result").empty();

@@ -28,6 +28,7 @@ SELECT * FROM students
         $dbname = "myschool";
 
         // Create connection
+        mysqli_report(MYSQLI_REPORT_OFF); // 關閉例外模式(PHP 8.1起預設會拋例外), 讓下方 if/or die 的錯誤處理能照課本方式運作
         $conn = new mysqli($servername, $username, $password, $dbname);
 
         // Check connection
@@ -95,6 +96,7 @@ SELECT * FROM students
         $dbname = "myschool";
 
         // Create connection
+        mysqli_report(MYSQLI_REPORT_OFF); // 關閉例外模式(PHP 8.1起預設會拋例外), 讓下方 if/or die 的錯誤處理能照課本方式運作
         $conn = new mysqli($servername, $db_username, $db_pwd, $dbname);
 
         // Check connection

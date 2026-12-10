@@ -12,7 +12,7 @@ $(document).ready(function() {
       // 使用HTTP POST方法送出Ajax請求
       $.ajax({
         type: 'POST',
-        url:  'http://localhost:8080/ch14/restAPI/book/update/' + $id,
+        url:  'restAPI/book/update/' + $id,  // 相對路徑: 不寫死主機與埠號(原 localhost:8080), XAMPP 預設 80 埠也能呼叫 REST API
         data: form.serialize(), 
         success: function(data) {
           // 顯示傳回的資料

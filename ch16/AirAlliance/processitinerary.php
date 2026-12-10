@@ -15,6 +15,7 @@ if(! isset($_SESSION['sectors'])){
     $_SESSION['databasePWord']=$databasePWord; 
     $_SESSION['databaseName']=$databaseName;
 
+    mysqli_report(MYSQLI_REPORT_OFF); // 關閉例外模式(PHP 8.1起預設會拋例外), 讓下方 if/or die 的錯誤處理能照課本方式運作
     $connection = mysqli_connect($databaseURL,$databaseUName,
                                 $databasePWord,$databaseName)
                   or die ("錯誤: 連接伺服器或資料庫錯誤!");

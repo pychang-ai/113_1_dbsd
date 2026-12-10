@@ -9,6 +9,7 @@ class dataAccess {  // dataAccess類別宣告
    // 建構子
    function __construct($host, $user, $pass, $db) {
       // 建立資料庫連接
+      mysqli_report(MYSQLI_REPORT_OFF); // 關閉例外模式(PHP 8.1起預設會拋例外), 讓下方 if/or die 的錯誤處理能照課本方式運作
       $this->link=mysqli_connect($host,$user,$pass,$db);
    }
    // 解構子

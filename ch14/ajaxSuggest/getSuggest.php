@@ -3,6 +3,7 @@
 header("Content-Type: text/json");
 header("Expires: Mon, 5 Jul 2021 05:00:00 GMT");
 // 建立資料庫連接
+mysqli_report(MYSQLI_REPORT_OFF); // 關閉例外模式(PHP 8.1起預設會拋例外), 讓下方 if/or die 的錯誤處理能照課本方式運作
 $link=mysqli_connect("localhost","root","A12345678","mysuggests");
 $arr = array();
 // 檢查是否有輸入查詢字串

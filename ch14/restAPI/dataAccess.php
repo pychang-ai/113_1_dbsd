@@ -14,6 +14,7 @@ class DataAccess {
     }
 
     function connectDB() {
+        mysqli_report(MYSQLI_REPORT_OFF); // 關閉例外模式(PHP 8.1起預設會拋例外), 讓下方 if/or die 的錯誤處理能照課本方式運作
         $conn = mysqli_connect($this->host,$this->user,
                                $this->password,$this->database);
         return $conn;

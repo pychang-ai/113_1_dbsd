@@ -19,6 +19,7 @@ else                    $dbname = "myschool";
 if ( isset($_GET["sql"]) ) $sql = $_GET["sql"];
 else           $sql = "SELECT * FROM students";
 // 建立mysqli物件 
+mysqli_report(MYSQLI_REPORT_OFF); // 關閉例外模式(PHP 8.1起預設會拋例外), 讓下方 if/or die 的錯誤處理能照課本方式運作
 $mysqli = new mysqli("localhost","root","A12345678");
 if ( $mysqli->errno != 0) {  // 是否有錯誤
    error_handle($mysqli);  
