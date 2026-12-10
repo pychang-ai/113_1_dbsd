@@ -8,20 +8,20 @@
 <center>
 <?php
 // 取得欄位資料
-if (isset($_POST["Name"]) && isset($_POST["Tel"]) ) {
-   $name = $_POST["Name"];
-   $tel = $_POST["Tel"];
+if (isset($_POST["Name"]) && isset($_POST["Tel"]) ) { // 姓名與電話兩個欄位都有送出才處理
+   $name = $_POST["Name"]; // 取出表單輸入的姓名
+   $tel = $_POST["Tel"]; // 取出表單輸入的電話
    // 檢查是否有輸入欄位資料
-   if ($name != "" && $tel != "") {
-      require_once("mycontacts_open.inc");
+   if ($name != "" && $tel != "") { // 兩個欄位都不是空字串才新增
+      require_once("mycontacts_open.inc"); // 引入共用檔: 連接 mycontacts 資料庫
       // 建立SQL字串
-      $sql = "INSERT INTO contact (name, tel) values('";
-      $sql.= $name."', '".$tel."')";        
+      $sql = "INSERT INTO contact (name, tel) values('"; // SQL 指令前半段: 新增到 contact 資料表
+      $sql.= $name."', '".$tel."')";         // 接上姓名與電話的值, 結束括號
       if ( mysqli_query($link, $sql) ) { // 執行SQL指令
-         echo "<font color=red>新增聯絡資料成功!";
-         echo "</font><br/>";
+         echo "<font color=red>新增聯絡資料成功!"; // 顯示紅色的成功訊息
+         echo "</font><br/>"; // 結束紅色字體並換行
       }
-      require_once("mycontacts_close.inc");
+      require_once("mycontacts_close.inc"); // 引入共用檔: 關閉資料庫連接
    }
 }
 ?>

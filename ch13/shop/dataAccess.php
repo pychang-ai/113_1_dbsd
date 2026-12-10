@@ -23,8 +23,8 @@ class dataAccess {  // dataAccess類別宣告
       // 送出查詢的SQL指令
       $this->result = mysqli_query($this->link, $sql);
       // 取得影響的記錄數
-      $this->affected_rows = mysqli_affected_rows(
-                             $this->link);
+      $this->affected_rows = mysqli_affected_rows(  // mysqli_affected_rows()取得受影響記錄數
+                             $this->link);  // 傳入資料庫連接
       if ( is_object($this->result) ) { // 是否是物件
          // 取得欄位數
          $this->num_fields=mysqli_num_fields($this->result);
@@ -34,11 +34,11 @@ class dataAccess {  // dataAccess類別宣告
    }
    // 取得查詢結果一筆記錄到結合陣列
    function getRecord() {
-      if ( $row = mysqli_fetch_array($this->result, 
-                                    MYSQLI_ASSOC) )
+      if ( $row = mysqli_fetch_array($this->result,   // 取得下一筆記錄
+                                    MYSQLI_ASSOC) )  // MYSQLI_ASSOC: 以欄位名稱當作索引
          return $row;    // 傳回結合陣列
-      else
-         return false;
+      else  // 否則(沒有記錄了)
+         return false;  // 傳回false
    }   
 }
 ?>

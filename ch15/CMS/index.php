@@ -1,7 +1,7 @@
     <?php 
-        require_once ("Includes/simplecms-config.php"); 
-        require_once  ("Includes/connectDB.php");
-        include("Includes/header.php");         
+        require_once ("Includes/simplecms-config.php"); // 載入資料庫設定檔(主機、帳號、密碼、資料庫名稱)
+        require_once  ("Includes/connectDB.php");  // 建立資料庫連線, 取得 $databaseConnection 物件
+        include("Includes/header.php");         // 載入網頁標頭與上方選單
      ?>
 
 
@@ -30,5 +30,5 @@
 </div> <!-- End of outer-wrapper which opens in header.php -->
 
 <?php 
-    include ("Includes/footer.php");      
+    include ("Includes/footer.php");      // 載入網頁註腳, 並關閉資料庫連線
  ?>

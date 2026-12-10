@@ -5,45 +5,45 @@
 <title>ajaxSuggest.html</title>
 <script src="jquery-3.6.0.min.js"></script>
 <script>
-$(document).ready(function() {
-   $("#txtSearch").bind('keyup', function() {
+$(document).ready(function() {  // 網頁載入完成後才執行
+   $("#txtSearch").bind('keyup', function() {  // 欄位每次放開按鍵(keyup)就觸發
       // 取得表單欄位值
       var value = $('#txtSearch').val();
       // 使用HTTP GET方法送出Ajax請求
-      $.ajax({
-        type: 'GET',
-        url:  'getSuggest.php',
-        data: { search : value }, 
-        success: function(data) {
+      $.ajax({  // 呼叫$.ajax()送出非同步請求
+        type: 'GET',  // HTTP方法: GET
+        url:  'getSuggest.php',  // 請求的伺服端程式
+        data: { search : value },   // 傳送的參數: search=輸入的文字
+        success: function(data) {  // 請求成功時執行, data是傳回的JSON陣列
           // 顯示傳回的資料
-          var str, keyword;
-          var result = document.getElementById("result");
-          result.innerHTML = "";
+          var str, keyword;  // 宣告變數
+          var result = document.getElementById("result");  // 取得顯示結果的div元素
+          result.innerHTML = "";  // 先清空之前的建議清單
           // 顯示所有JSON陣列的關鍵字清單
-          $.each(data, function (key, val) {
-             str = "<div onmouseover='suggestOver(this)' ";
-             str += "onmouseout='suggestOut(this)' ";
-             str += "onclick='setSearch(this.innerText)' ";
-             str += "class='Link'>" + val + "</div>";
-             result.innerHTML += str;
+          $.each(data, function (key, val) {  // 走訪JSON陣列每一個關鍵字
+             str = "<div onmouseover='suggestOver(this)' ";  // 建立div標籤, 滑鼠移入時改變樣式
+             str += "onmouseout='suggestOut(this)' ";  // 滑鼠移出時恢復樣式
+             str += "onclick='setSearch(this.innerText)' ";  // 按一下就將文字填入欄位
+             str += "class='Link'>" + val + "</div>";  // 套用Link樣式並放入關鍵字
+             result.innerHTML += str;  // 將這個div加入結果區
           });        
         } 
       });
-      return false;
+      return false;  // 傳回false避免表單送出
    });
 });
 // 滑鼠按一下, 即可更改欄位內容
-function setSearch(value) {
-   document.getElementById("txtSearch").value = value;
-   document.getElementById("result").innerHTML = "";
+function setSearch(value) {  // 宣告填入欄位值的函數
+   document.getElementById("txtSearch").value = value;  // 將關鍵字填入搜尋欄位
+   document.getElementById("result").innerHTML = "";  // 清空建議清單
 }
 // 指定滑鼠移過的樣式
-function suggestOver(tag) {
-   tag.className = "LinkOver";
+function suggestOver(tag) {  // 宣告滑鼠移入的函數
+   tag.className = "LinkOver";  // 改成LinkOver樣式
 }
 // 指定滑鼠移出的樣式
-function suggestOut(tag) {
-   tag.className = "Link";
+function suggestOut(tag) {  // 宣告滑鼠移出的函數
+   tag.className = "Link";  // 改回Link樣式
 }
 </script>
 <style type="text/css">

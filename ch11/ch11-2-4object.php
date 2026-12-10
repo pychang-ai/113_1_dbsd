@@ -6,19 +6,19 @@
 </head>
 <body>
 <?php
-require_once("myschool_open_object.inc");
+require_once("myschool_open_object.inc"); // 引入共用檔: 建立 mysqli 物件並設定 $sql 查詢字串
 // 執行SQL查詢
-$result = $mysqli->query($sql);
-echo "將記錄指標移動到第3筆記錄<br/>";
-$result->data_seek(2);
-$row = $result->fetch_row();
-echo "sno = ".$row[0]."，name = ".$row[1]."<hr/>";
-echo "將記錄指標移動到第5筆記錄<br/>";
-$result->data_seek(4);
-$row = $result->fetch_row();
-echo "sno = ".$row[0]."，name = ".$row[1]."<br/>";
+$result = $mysqli->query($sql); // 執行查詢, 結果集存入 $result
+echo "將記錄指標移動到第3筆記錄<br/>"; // 顯示說明文字
+$result->data_seek(2); // data_seek() 把記錄指標移到索引 2(從 0 起算, 即第3筆)
+$row = $result->fetch_row(); // 取出指標所在的那一筆記錄
+echo "sno = ".$row[0]."，name = ".$row[1]."<hr/>"; // 顯示第 0 欄學號與第 1 欄姓名
+echo "將記錄指標移動到第5筆記錄<br/>"; // 顯示說明文字
+$result->data_seek(4); // 把記錄指標移到索引 4(第5筆)
+$row = $result->fetch_row(); // 取出指標所在的那一筆記錄
+echo "sno = ".$row[0]."，name = ".$row[1]."<br/>"; // 顯示第 0 欄學號與第 1 欄姓名
 $result->close();  // 釋放佔用的記憶體  
-require_once("myschool_close_object.inc");
+require_once("myschool_close_object.inc"); // 引入共用檔: 關閉資料庫連接
 ?>
 </body>
 </html>

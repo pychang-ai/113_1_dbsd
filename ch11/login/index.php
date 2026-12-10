@@ -12,7 +12,7 @@ if ( ($_SESSION["login_session"] ?? false) != true ) { // ?? false: 第一次進
    header("Location: login.php"); // 未登入則轉址到登入頁
    exit; // 轉址後立即停止, 不再輸出歡迎訊息
 }
-echo "歡迎使用者進入網站!<br/>";
+echo "歡迎使用者進入網站!<br/>"; // 已登入才會執行到這裡, 顯示歡迎訊息
 ?>
 </body>
 </html>

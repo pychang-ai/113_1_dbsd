@@ -1,5 +1,5 @@
 <?php
-include ("Includes/closeDB.php");        
+include ("Includes/closeDB.php");        // 載入關閉資料庫連線的程式
 ?>
 <footer>
             <div class="footer-wrapper">

@@ -1,6 +1,6 @@
 <!DOCTYPE html>   
 <?php
-     include("itinerarymanager.php");
+     include("itinerarymanager.php");  // 含括資料庫操作函數檔
 ?>
 <html>
     <head>
@@ -30,17 +30,17 @@
                                 <th>目的地點</th>
                             </tr>
                             <?php
-                            $itineraryData = getItinerary(0);
+                            $itineraryData = getItinerary(0);  // 傳入 0 取得所有訂票資料(含行程日期)
                             
-                            for($index=0;$index < count($itineraryData);$index++){
-                                $guestItinerary = $itineraryData[$index];
-                                echo "<tr>";
-                                echo "<td>".$guestItinerary->get_travelDate()."</td>";
-                                echo "<td><a class='data' href='flightinfo.php?FID=".$guestItinerary->get_FID()."'>".$guestItinerary->get_FName()."</a></td>";
+                            for($index=0;$index < count($itineraryData);$index++){  // for 迴圈逐筆處理資料
+                                $guestItinerary = $itineraryData[$index];  // 取出一筆 GuestItinerary 物件
+                                echo "<tr>";  // 輸出表格列開始標籤
+                                echo "<td>".$guestItinerary->get_travelDate()."</td>";  // 輸出出發日期
+                                echo "<td><a class='data' href='flightinfo.php?FID=".$guestItinerary->get_FID()."'>".$guestItinerary->get_FName()."</a></td>";  // 輸出航班名稱, 並連結到航班資訊頁
                             
-                                echo "<td>".$guestItinerary->get_source()."</td>";
-                                echo "<td>".$guestItinerary->get_dest()."</td>";                                
-                                echo "</tr>";
+                                echo "<td>".$guestItinerary->get_source()."</td>";  // 輸出出發地點
+                                echo "<td>".$guestItinerary->get_dest()."</td>";                                // 輸出目的地點
+                                echo "</tr>";  // 輸出表格列結束標籤
                             }
                             ?>
                         </table>

@@ -8,10 +8,10 @@
         <link href="css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <?php
-        include("itinerarymanager.php");
-        $FID = 0;
-        if(isset($_REQUEST["FID"])){
-            $FID = $_REQUEST["FID"];
+        include("itinerarymanager.php");  // 含括資料庫操作函數檔
+        $FID = 0;  // 航班編號預設 0, 代表查詢全部航班
+        if(isset($_REQUEST["FID"])){  // 如果網址有傳入 FID 參數
+            $FID = $_REQUEST["FID"];  // 取得指定的航班編號
         }
     ?>    
     <body>
@@ -34,18 +34,18 @@
                                 <th>降落地點</th>                                 
                             </tr>
                             <?php
-                            $flightData = getFlightInfo($FID);
+                            $flightData = getFlightInfo($FID);  // 呼叫函數取得航班資訊(Flight 物件陣列)
                             
-                            for($index=0;$index < count($flightData);$index++){
-                                $flight = $flightData[$index];
-                                echo "<tr>";
-                                echo "<td>".$flight->get_FID()."</td>";
-                                echo "<td>".$flight->get_FName()."</td>";
+                            for($index=0;$index < count($flightData);$index++){  // for 迴圈逐筆處理航班資料
+                                $flight = $flightData[$index];  // 取出一筆 Flight 物件
+                                echo "<tr>";  // 輸出表格列開始標籤
+                                echo "<td>".$flight->get_FID()."</td>";  // 輸出航班編號
+                                echo "<td>".$flight->get_FName()."</td>";  // 輸出航班名稱
                             
-                                echo "<td>".$flight->get_source()."</td>";
-                                echo "<td>".$flight->get_dest()."</td>";
+                                echo "<td>".$flight->get_source()."</td>";  // 輸出起飛地點
+                                echo "<td>".$flight->get_dest()."</td>";  // 輸出降落地點
                             
-                                echo "</tr>";
+                                echo "</tr>";  // 輸出表格列結束標籤
                             }
                             ?>
                         </table>
