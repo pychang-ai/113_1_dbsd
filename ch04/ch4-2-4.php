@@ -21,7 +21,7 @@
     // 顯示變數內容
     echo "變數\$name = $name<br/>"; // 顯示變數 $name 的值
     echo "變數$$name = $myName<br/>"; // 顯示變數 $myName 的值
-    echo "變數$$name = ${$name}<br/>"; // 顯示變數 $myName 的值，使用變數變數語法
+    echo "變數$$name = {${$name}}<br/>"; // 顯示變數 $myName 的值，使用變數變數語法（PHP 8.2 起字串內要寫成 {${...}}）
     echo "變數\$username = $username<br/>"; // 顯示變數 $username 的值
     echo "變數\$username1 = $username1<br/>"; // 顯示變數 $username1 的值
     ?>
